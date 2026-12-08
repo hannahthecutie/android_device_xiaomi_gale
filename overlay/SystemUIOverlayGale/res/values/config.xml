@@ -6,4 +6,20 @@
 <resources>
     <!-- Preferred max refresh rate at keyguard, if supported by the display. -->
     <integer name="config_keyguardMaxRefreshRate">60</integer>
+
+    <string-array name="proximity_sensor_posture_mapping" translatable="false">
+        <item>disabled</item>
+        <item>disabled</item>
+        <item>disabled</item>
+        <item>disabled</item>
+        <item>disabled</item>
+    </string-array>
+
+    <string-array name="proximity_sensor_secondary_posture_mapping" translatable="false">
+        <item>disabled</item>
+        <item>disabled</item>
+        <item>disabled</item>
+        <item>disabled</item>
+        <item>disabled</item>
+    </string-array>
 </resources>
