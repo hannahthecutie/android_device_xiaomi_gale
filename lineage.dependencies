@@ -1,18 +1,22 @@
 [
   {
     "repository": "android_device_mediatek_sepolicy_vndr",
-    "target_path": "device/mediatek/sepolicy_vndr"
+    "target_path": "device/mediatek/sepolicy_vndr",
+    "branch": "lineage-23.2"
   },
   {
     "repository": "android_hardware_mediatek",
-    "target_path": "hardware/mediatek"
+    "target_path": "hardware/mediatek",
+    "branch": "lineage-23.2"
   },
   {
     "repository": "android_hardware_xiaomi",
-    "target_path": "hardware/xiaomi"
+    "target_path": "hardware/xiaomi",
+    "branch": "lineage-23.2"
   },
   {
-    "repository": "android_device_xiaomi_gale-kernels",
-    "target_path": "device/xiaomi/gale-kernels"
-  }
+    "repository": "android_hardware_google_pixel",
+    "target_path": "hardware/google/pixel",
+    "branch": "lineage-23.2"
+  },
 ]
