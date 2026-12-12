@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+    <remote name="github" fetch="https://github.com/" />
+
+    <project name="hannahthecutie/android_device_xiaomi_gale-kernels"
+             path="device/xiaomi/gale-kernels"
+             remote="github"
+             revision="lineage-24.0" />
+    <project name="hannahthecutie/proprietary_vendor_xiaomi_gale"
+             path="vendor/xiaomi/gale"
+             remote="github"
+             revision="lineage-24.0" />
+</manifest>
