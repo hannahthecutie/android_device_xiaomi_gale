@@ -18,5 +18,5 @@
     "repository": "android_hardware_google_pixel",
     "target_path": "hardware/google/pixel",
     "branch": "lineage-23.2"
-  },
+  }
 ]
