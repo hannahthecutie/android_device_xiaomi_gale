@@ -2,6 +2,24 @@
 
 This device-tree port targets LineageOS 23.2, based on Android 16. It supports the `gale` platform used by the Redmi 13C and POCO C65, plus `gust` Redmi 13C NFC variants. NFC configurations include the `c3un` and `c3upg` SKUs.
 
+## Android 16 build status
+
+This branch was used with local fixes to build two signed Android 16 GApps ROMs on 13 December 2026. Both used the `lineage_gale` product and the `user` variant.
+
+| ROM | Build | Device testing |
+| --- | --- | --- |
+| AxionOS 2.9 NOESIS | 1797180914 | Booted on Redmi 13C (`gale`). Google account setup timed out at “Checking info” on Wi-Fi and mobile data. |
+| Lunaris 3.14 Community | 1797189765 | Build and OTA signature verified. Boot testing pending. |
+
+Standalone LineageOS 23.2 and the `gust` variant still need build and device testing.
+
+### Changes used for these builds
+
+- The Beanpod Gatekeeper service needs the `hal_gatekeeper_default_exec` label in `sepolicy/vendor/file_contexts`. Without it, Gatekeeper failed to register and Android repeatedly restarted `system_server`.
+- In `hardware/mediatek` at `68f9be72a32bca66e7c63d69e9739b18f13c8b48`, apply the [MediaTek patch](gale-mediatek.patch) from the Android source root with `git -C hardware/mediatek apply ../../device/xiaomi/gale/gale-mediatek.patch`. Keep the normal boot transition to `sys.usb.configfs=2`.
+- The patch also supplies the MediaTek power, Bluetooth audio, ION and netdagent changes used in both builds. Run `python3 device/xiaomi/gale/fix-vendor-audio.py` from the Android source root with `patchelf` installed. The vendor copy of `libsink-mtk.so` needs `libaudioclient_shim.so` in its ELF dependencies and `libaudioclient_shim` in its Soong shared libraries.
+- For Lunaris 16.2, set `WITH_GMS := true` and `PRODUCT_PRODUCT_PROPERTIES += ro.lunaris.maintainer=hannahthecutie` before inheriting the common phone configuration. The build used `lunch lineage_gale-bp4a-user` and `m bacon`.
+
 ## Platform dependencies
 
 The LineageOS-hosted dependencies are pinned to `lineage-23.2`. The kernel-prebuilt and proprietary vendor forks only publish `lineage-24.0`; `local_manifests/gale.xml` pins those repositories to their actual GitHub owner and available branch. The kernel manifest builds from Android 15 common 6.6 sources, matching the 6.6 artifacts expected by this tree.
@@ -47,5 +65,3 @@ mka bacon
 | RAM | 4 / 6 / 8 GB |
 | Storage | 128 / 256 GB eMMC 5.1 |
 | Shipped Android | Android 13 |
-
-This is a local port of the supplied LineageOS 24 tree to LineageOS 23.2. It has not been built or boot-tested against a complete LineageOS 23.2 checkout.
