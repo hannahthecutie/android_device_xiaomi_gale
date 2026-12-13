@@ -35,3 +35,6 @@
 # Display
 /vendor/bin/panelcolor_bin u:object_r:vendor_panelcolor_exec:s0
 /dev/miev u:object_r:vendor_miev_device:s0
+
+# Gatekeeper
+/vendor/bin/hw/android\.hardware\.gatekeeper-service\.beanpod u:object_r:hal_gatekeeper_default_exec:s0
